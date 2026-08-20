@@ -1,0 +1,83 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.7cm]{geometry}
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+% Seluruh elemen dokumen dipaksa menggunakan warna hitam.
+\color{black}
+\hypersetup{colorlinks=false, hidelinks}
+\titleformat{\section}{\Large\bfseries\color{black}}{}{0pt}{}
+\titleformat{\subsection}{\large\bfseries\color{black}}{}{0pt}{}
+\setstretch{1.15}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{2.2cm}
+    {\Large\bfseries TASK \#3\par}
+    \vspace{0.5cm}
+    {\LARGE\bfseries SELEKSI LABORATORIUM\par}
+    {\LARGE\bfseries INTELIGENSI BUATAN\par}
+    \vspace{1.8cm}
+    {\large\bfseries Nama: Kurt Mikhael Purba\par}
+    \vspace{0.25cm}
+    {\large\bfseries NIM: 13524065\par}
+    \vfill
+    {\large\bfseries 2026\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Persepsi terhadap Machine Learning}
+\textbf{Kode Soal: Skyfall}
+
+Perjalanan saya di dunia Artificial Intelligence dimulai ketika model bahasa besar (LLM) seperti ChatGPT dan DeepSeek pertama kali diluncurkan secara publik. Awalnya, saya hanya mencoba-coba sebagai pengguna biasa. Namun, seiring berjalannya waktu, rasa penasaran saya tumbuh; saya tidak sekadar ingin menggunakan, tetapi sangat ingin memahami mekanisme dasar dan cara kerja di balik layar sistem AI tersebut. Pengalaman inilah yang menjadi gerbang pembuka saya untuk mendalami bidang ini lebih jauh.
+
+Saat ini, area yang paling saya minati adalah Agentic AI. Alasan utamanya adalah adanya perbedaan fundamental dibandingkan dengan LLM pada umumnya. LLM sering kali memiliki cakupan pengetahuan yang terlalu luas, sehingga berpotensi tinggi menghasilkan halusinasi atau jawaban yang tidak relevan. Sebaliknya, Agentic AI menawarkan pendekatan yang lebih terarah (dikompresi). Sistem ini mampu ``berpikir'' dan mengambil keputusan otonom mengenai tools apa yang harus digunakan atau tindakan apa yang harus diambil secara spesifik berdasarkan konteks yang diberikan oleh pengguna.
+
+Ketertarikan mendalam ini terpicu saat saya menggunakan AI agent berbasis Command Line Interface (CLI). Sampai detik ini, hal yang paling membuat saya penasaran adalah proses orkestrasi di baliknya: bagaimana sebuah AI dapat menganalisis input manusia, lalu secara akurat menentukan perintah CLI apa yang harus dieksekusi dan file mana yang harus diedit. Logika pengambilan keputusan inilah yang membuat saya terus terdorong untuk belajar.
+
+Cara pandang saya terhadap AI berkembang pesat dalam dua tahun terakhir, terutama dalam melihat potensi komersial dan praktisnya. Untuk 3--5 tahun ke depan, saya meyakini lanskap industri akan bergeser drastis. Model Software as a Service (SaaS) tradisional perlahan trennya akan menurun, dan digantikan oleh era Agent as a Service (AaaS). Ke depannya, akan semakin banyak perusahaan dan individu yang menjual agen AI otonom yang bisa menyelesaikan alur kerja (workflow) secara end-to-end, bukan sekadar menyediakan software statis.
+
+Berbicara mengenai tren, menurut saya teknologi yang saat ini mendapatkan perhatian terlalu berlebihan (overhyped) adalah AI Generatif di bidang citra atau visual (seperti pembuat gambar atau video AI). Meskipun sangat menarik secara estetika, dampaknya terhadap efisiensi fundamental dalam rekayasa perangkat lunak sering kali dilebih-lebihkan. Sebaliknya, hal yang kurang mendapat perhatian (underhyped) adalah Small Language Models (SLM) dan AI berukuran kecil yang berjalan secara lokal (Edge AI). Banyak orang masih terobsesi dengan model berskala raksasa, padahal model yang lebih kecil namun sangat spesifik untuk satu tugas (seperti agen CLI lokal) justru jauh lebih efisien, hemat biaya, dan cepat untuk diimplementasikan.
+
+Terakhir, satu hal tentang AI yang dulu saya yakini namun kini berubah total adalah anggapan bahwa ``model AI yang lebih besar (LLM raksasa) adalah solusi untuk semua masalah.'' Dulu, saya berpikir AI adalah entitas ``maha tahu'' yang kecerdasannya berbanding lurus dengan ukurannya. Namun, setelah menyelami Agentic AI, saya menyadari bahwa kecerdasan sejati dari sebuah sistem AI tidak hanya datang dari seberapa besar modelnya, melainkan dari bagaimana model tersebut diberi batasan (constraints) dan dilengkapi dengan ``tangan'' berupa tools eksternal. Perubahan pikiran ini terjadi karena saya melihat secara langsung bahwa model yang lebih kecil namun memiliki akses ke tool-calling dan konteks yang terstruktur jauh lebih bisa diandalkan daripada model raksasa yang dibiarkan menjawab tanpa arahan.
+
+\section{Machine Learning di Dunia Nyata}
+\textbf{Kode Soal: Vesper}
+
+Membangun sistem berbasis AI untuk lingkungan produksi jauh lebih kompleks daripada sekadar melatih model di lingkungan lokal. Banyak orang terlalu fokus pada optimasi arsitektur atau metrik performa saat tahap eksperimen, dan sering kali meremehkan tantangan pada infrastruktur deployment, pemantauan sistem, serta fenomena pergeseran data (data drift). Di dunia nyata, distribusi data masukan bisa berubah tak terduga seiring waktu. Merancang arsitektur yang tangguh untuk menangani aliran data, mengelola latensi, dan menangani berbagai anomali dari pengguna sering kali jauh lebih sulit dan memakan waktu daripada proses melatih model itu sendiri.
+
+Dalam mengidentifikasi masalah bisnis untuk dicarikan solusi AI, saya biasanya mencari hambatan operasional yang memiliki pola data berskala besar namun terlalu dinamis untuk diselesaikan dengan pemrograman berbasis aturan (rule-based). Jika sebuah proses membutuhkan generalisasi, pemahaman konteks, atau deteksi pola visual, maka area tersebut sangat cocok untuk AI. Sebaliknya, teknologi ini tidak boleh dipaksakan pada masalah yang bisa diselesaikan secara deterministik, seperti query SQL standar, ekspresi reguler, atau perhitungan matematis dasar. Jika suatu proses menuntut transparansi absolut dan akurasi sempurna tanpa toleransi kesalahan, menggunakan sistem tradisional selalu menjadi pilihan yang jauh lebih rasional dan aman.
+
+Terkait dengan keberhasilan sistem, metrik evaluasi teknis seperti presisi atau recall hanyalah syarat kelayakan awal. Sebuah sistem AI baru bisa dikatakan benar-benar berhasil apabila ia mampu menggerakkan metrik bisnis atau secara signifikan menyelesaikan masalah utama pengguna. Keberhasilan ini diukur dari tingkat kepuasan, peningkatan efisiensi waktu operasional, serta keandalan sistem seperti ketersediaan layanan yang tinggi. Namun, ketika AI dihadapkan langsung pada pengguna akhir, tantangan terbesarnya adalah mengendalikan masukan manusia yang tidak terprediksi. Pengguna sering kali memberikan instruksi yang ambigu atau mencoba merusak sistem, sehingga membangun pembatas (guardrails) yang dinamis agar AI tetap aman namun tidak terasa kaku menjadi proses perancangan yang terus berjalan.
+
+Menyeimbangkan trade-off antara akurasi, biaya, latensi, keandalan, dan kemudahan penggunaan sangat bergantung pada konteks produk tersebut. Untuk interaksi real-time, pengguna lebih menghargai respons cepat daripada jawaban sempurna yang memakan waktu lama. Penggunaan model raksasa mungkin memberikan akurasi tinggi, tetapi akan memicu lonjakan biaya komputasi yang mahal. Jika sebuah model memberikan hasil akurat namun pengambilan keputusannya sulit dijelaskan (black-box), optimisme saya sangat bergantung pada domain risikonya. Untuk produk berisiko rendah, saya cukup optimis menerapkannya. Namun, pada ranah berisiko tinggi seperti keamanan, kurangnya kemampuan penjelasan mengharuskan AI hanya diposisikan sebagai asisten, dengan keputusan akhir tetap berada di tangan manusia.
+
+Dalam pengalaman nyata, saya menemui beberapa situasi di mana ekspektasi teoritis tidak sejalan dengan implementasi di lapangan. Sebagai contoh, saya pernah merancang dan mengimplementasikan AI Chatbot berbasis RAG untuk merespons pertanyaan umum pengguna secara otomatis. Proses ini dilakukan dengan melakukan web crawling pada seluruh konten website dan menyimpannya ke dalam vector database guna menghasilkan jawaban yang akurat dan kontekstual. Saya menggunakan teknologi Voyage AI untuk embedding dan model open-source Groq untuk menghasilkan jawaban. Awalnya, saya mengira kemampuan LLM sudah cukup, namun ternyata kualitas pemotongan data (chunking) dan arsitektur pencarian data jauh lebih krusial. Saat bot gagal menjawab, masalah utamanya ada pada tahap retrieval yang gagal menarik dokumen relevan, bukan pada kecerdasan model generatifnya.
+
+Pengalaman berharga lainnya terjadi ketika saya membangun model pembelajaran mendalam untuk mendeteksi gambar palsu seseorang dan mendeteksi jenis pemalsuan tersebut. Proyek klasifikasi ini dirancang untuk mendeteksi label seperti \texttt{fake\_print}, \texttt{fake\_mannequin}, \texttt{fake\_mask}, dan \texttt{realperson} menggunakan arsitektur dasar DINOv3 berukuran huge. Di atas kertas, metrik risetnya sangat impresif. Namun, saat memikirkan tahap produksi, ukuran parameter yang terlampau besar menghasilkan latensi yang lambat dan memakan sumber daya komputasi yang sangat mahal. Situasi ini menyadarkan saya bahwa akurasi klasifikasi bukanlah segalanya, dan optimasi penyajian model untuk efisiensi biaya dan waktu harus dipikirkan sejak hari pertama eksperimen.
+
+\section{Pengembangan Diri dan Tanggung Jawab}
+\textbf{Kode Soal: Spectre}
+
+Dalam satu hingga dua tahun ke depan, fokus utama saya adalah memperdalam pemahaman mengenai konsep pengembangan atau rekayasa perangkat lunak secara menyeluruh di dalam ekosistem kecerdasan buatan. Saya tidak hanya ingin sekadar mampu melatih sebuah model, tetapi juga ingin menguasai bagaimana mengatur sistem tersebut, khususnya pada ruang lingkup kecerdasan buatan berbasis agen, agar dapat diintegrasikan dan berjalan stabil di lingkungan produksi. Di sisi lain, saya menyadari bahwa fondasi matematis tingkat lanjut di balik arsitektur pembelajaran mendalam yang sangat kompleks masih menjadi kelemahan saya. Sering kali, saya merasa lebih tangkas dalam menggunakan, merangkai, atau melakukan penyesuaian lanjutan pada model yang sudah ada, namun masih membutuhkan banyak waktu untuk benar-benar mengurai matematika murni dari model dasar tersebut sejak awal. Kelemahan ini memotivasi saya untuk terus menyeimbangkan pembelajaran antara sisi rekayasa dan sisi sains murni dari bidang ini.
+
+Pengalaman yang paling mengubah cara saya berpikir dan bekerja di bidang ini adalah ketika saya menyadari bahwa metrik akurasi di atas kertas tidak ada artinya jika sistem tidak bisa digunakan di dunia nyata. Saat menghadapi kebuntuan waktu tunda komputasi karena menggunakan model berukuran raksasa pada proyek awal saya, saya tersadar bahwa saya telah terjebak dalam ilusi bahwa model yang lebih besar dan lebih pintar pasti lebih baik. Kesalahan cara pandang tersebut mengajarkan saya dengan cara yang keras bahwa membangun sistem kecerdasan buatan adalah tentang seni kompromi. Keandalan sebuah sistem tidak hanya dinilai dari seberapa pintar modelnya, tetapi dari seberapa efisien arsitektur penyajiannya dan seberapa tangguh sistem tersebut menangani batasan infrastruktur.
+
+Terkait dengan dampak negatif dari teknologi ini, hal yang paling sering mengganggu pikiran saya adalah meluasnya halusinasi informasi dan risiko bias yang terotomatisasi, terutama ketika sistem ini diandalkan dalam ruang lingkup pendidikan atau layanan publik. Saya pernah mempertanyakan implikasi etis dari proyek yang saya bangun sendiri, tepatnya saat mengembangkan proyek klasifikasi pemalsuan citra, di mana saya membangun model pembelajaran mendalam untuk mendeteksi gambar palsu seseorang dan mendeteksi jenis pemalsuan tersebut. Walaupun niat awalnya adalah untuk meningkatkan keamanan, saya terus memikirkan risiko privasi menyangkut data biometrik yang diproses. Saya juga khawatir tentang potensi diskriminasi teknis, seperti bagaimana jika model ini menghasilkan deteksi positif palsu dan mengunci akses seorang pengguna asli hanya karena pencahayaan wajahnya kurang ideal. Momen tersebut menyadarkan saya bahwa setiap baris kode yang melibatkan data manusia selalu membawa konsekuensi sosial yang nyata.
+
+Oleh karena itu, ketika sebuah sistem kecerdasan buatan menghasilkan keputusan yang salah, saya meyakini bahwa tanggung jawab mutlak berada di tangan perekayasa atau peneliti yang membangunnya. Kita tidak boleh berlindung di balik alasan bahwa sistem tersebut adalah entitas kotak hitam yang sulit diprediksi. Mengambil tanggung jawab berarti sejak awal kita harus merancang sistem yang memiliki mekanisme cadangan, secara transparan memberi tahu pengguna bahwa sistem dapat melakukan kesalahan, dan selalu menyediakan ruang untuk intervensi manusia dalam setiap prosesnya. Membiarkan sebuah sistem beroperasi tanpa adanya pembatas pengaman untuk menangani kegagalan bukanlah sebuah inovasi, melainkan sebuah kelalaian profesional.
+
+Pada akhirnya, dalam sebuah tim, saya ingin dikenal sebagai seseorang yang adaptif dan pekerja keras. Menyadari bahwa teknologi kecerdasan buatan bergerak dengan kecepatan yang sangat eksponensial, kemampuan untuk dengan cepat beradaptasi terhadap perangkat, kerangka kerja, atau paradigma baru adalah satu-satunya cara untuk tetap relevan. Kontribusi yang ingin saya berikan adalah membawa ketekunan dan kerja keras tersebut untuk menjembatani kesenjangan antara ide riset yang masih konseptual dengan implementasi produk nyata yang bisa dirasakan manfaatnya. Saya ingin menjadi rekan tim yang tidak hanya bisa diandalkan untuk memecahkan kendala teknis yang sulit, tetapi juga seseorang yang jujur dengan kekurangannya, terbuka terhadap kritik, dan selalu antusias untuk belajar membangun ekosistem teknologi yang lebih baik.
+
+\end{document}
